@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f8ff;
+  --foreground: #0f1c3f;
+  --color-surface: #ffffff;
+  --color-muted: #8fa0c3;
+  --color-border: #d8e0ef;
+  --color-primary: #1f4f9f;
+  --color-primary-hover: #173e80;
+  --color-accent: #f5a500;
+  --color-accent-hover: #d88f00;
+  --shadow-soft: 0 12px 28px rgba(8, 25, 62, 0.16);
+  --radius-pill: 9999px;
 }
 
 @theme inline {
@@ -12,15 +21,52 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.surface-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background: var(--color-accent-hover);
+}
+
+@keyframes processLinesUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-70px);
+  }
+}
+
+.process-lines {
+  background-image: linear-gradient(
+      to right,
+      rgba(31, 79, 159, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to top, rgba(31, 79, 159, 0.08) 1px, transparent 1px);
+  background-size: 90px 90px;
+  animation: processLinesUp 6s linear infinite;
 }
