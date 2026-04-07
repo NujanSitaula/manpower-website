@@ -7,7 +7,7 @@ export const enDictionary: HomeDictionary = {
     mobile: "015901235",
   },
   nav: {
-    brand: "Sagar Recruitment",
+    brand: "HR International",
     links: ["Home", "About Us", "Services"],
     contact: "Contact",
     cvBuilder: "CV Builder",
@@ -20,7 +20,7 @@ export const enDictionary: HomeDictionary = {
     titleHighlight: "Recruitment Agency",
     titleEnd: "in Nepal",
     description:
-      "Sagar Recruitment is a premier manpower agency in Nepal, connecting talent and opportunity with trusted global partnerships.",
+      "HR International is a premier manpower agency in Nepal, connecting talent and opportunity with trusted global partnerships.",
     applyCta: "I Want to Apply",
     hireCta: "I Want to Hire",
   },
