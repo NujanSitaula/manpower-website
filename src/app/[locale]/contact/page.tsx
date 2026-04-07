@@ -46,11 +46,11 @@ export default async function ContactPage({ params }: PageProps) {
               <dl className="mt-6 space-y-4 text-slate-700">
                 <div>
                   <dt className="text-sm font-semibold text-slate-500">{contact.phoneLabel}</dt>
-                  <dd className="mt-1">+977-1-5901234, 015901235</dd>
+                  <dd className="mt-1">+977 014375699, +977 014375807</dd>
                 </div>
                 <div>
                   <dt className="text-sm font-semibold text-slate-500">{contact.emailLabel}</dt>
-                  <dd className="mt-1">info@hrinternational.com.np</dd>
+                  <dd className="mt-1">info@hrintlnpl.com</dd>
                 </div>
                 <div>
                   <dt className="text-sm font-semibold text-slate-500">{contact.officeLabel}</dt>

@@ -2,9 +2,9 @@ import type { HomeDictionary } from "./types";
 
 export const enDictionary: HomeDictionary = {
   topBar: {
-    license: "License No: 742/081/082",
-    phone: "+977-1-5901234",
-    mobile: "015901235",
+    license: "License: 1491/074/075",
+    phone: "+977 014375699",
+    mobile: "+977 014375807",
   },
   nav: {
     brand: "HR International",
@@ -262,7 +262,7 @@ export const enDictionary: HomeDictionary = {
     phoneLabel: "Phone",
     emailLabel: "Email",
     officeLabel: "Office Address",
-    officeValue: "Dhumbarahi-04, Kathmandu, Nepal",
+    officeValue: "Maharajgunj, Kathmandu 44600 Nepal",
     hoursLabel: "Working Hours",
     hoursValue: "Sunday - Friday, 10:00 AM - 5:00 PM",
     formTitle: "Send Us a Message",
@@ -278,14 +278,14 @@ export const enDictionary: HomeDictionary = {
   },
   footer: {
     about: {
-      license: "Govt. License No: 742/081/082",
+      license: "License: 1491/074/075",
       certification: "ISO 9001:2015 Certified Agency",
       description:
         "Since 2008, HR International Nepal Pvt. Ltd. has connected Nepal's skilled and semi-skilled workforce with trusted employers worldwide.",
       officeTitle: "Our Office",
-      officeAddress: "Dhumbarahi-04, Kathmandu, Nepal",
-      officeContact: "Tel: +977-1-5901234, 015901235",
-      officeEmail: "Email: info@hrinternational.com.np",
+      officeAddress: "Maharajgunj, Kathmandu 44600 Nepal",
+      officeContact: "Tel: +977 014375699, +977 014375807",
+      officeEmail: "Email: info@hrintlnpl.com",
     },
     columns: [
       {

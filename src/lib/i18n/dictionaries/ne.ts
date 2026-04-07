@@ -2,9 +2,9 @@ import type { HomeDictionary } from "./types";
 
 export const neDictionary: HomeDictionary = {
   topBar: {
-    license: "इजाजतपत्र नं: ७४२/०८१/०८२",
-    phone: "+९७७-१-५९०१२३४",
-    mobile: "०१५९०१२३५",
+    license: "License: 1491/074/075",
+    phone: "+977 014375699",
+    mobile: "+977 014375807",
   },
   nav: {
     brand: "सागर रिक्रुटमेन्ट",
@@ -255,7 +255,7 @@ export const neDictionary: HomeDictionary = {
     phoneLabel: "फोन",
     emailLabel: "इमेल",
     officeLabel: "कार्यालय ठेगाना",
-    officeValue: "धुम्बाराही-०४, काठमाडौं, नेपाल",
+    officeValue: "Maharajgunj, Kathmandu 44600 Nepal",
     hoursLabel: "कार्यालय समय",
     hoursValue: "आइतबार - शुक्रबार, बिहान १०:०० - साँझ ५:००",
     formTitle: "सन्देश पठाउनुहोस्",
@@ -271,14 +271,14 @@ export const neDictionary: HomeDictionary = {
   },
   footer: {
     about: {
-      license: "सरकारी इजाजतपत्र नं: ७४२/०८१/०८२",
+      license: "License: 1491/074/075",
       certification: "आईएसओ ९००१:२०१५ प्रमाणित एजेन्सी",
       description:
         "२००८ देखि HR International Nepal Pvt. Ltd. ले नेपालको दक्ष तथा अर्धदक्ष जनशक्तिलाई विश्वभरका विश्वसनीय रोजगारदातासँग जोड्दै आएको छ।",
       officeTitle: "हाम्रो कार्यालय",
-      officeAddress: "धुम्बाराही-०४, काठमाडौं, नेपाल",
-      officeContact: "फोन: +९७७-१-५९०१२३४, ०१५९०१२३५",
-      officeEmail: "इमेल: info@hrinternational.com.np",
+      officeAddress: "Maharajgunj, Kathmandu 44600 Nepal",
+      officeContact: "फोन: +977 014375699, +977 014375807",
+      officeEmail: "इमेल: info@hrintlnpl.com",
     },
     columns: [
       {
