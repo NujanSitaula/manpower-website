@@ -269,6 +269,15 @@ export const neDictionary: HomeDictionary = {
     mapTitle: "हाम्रो स्थान",
     mapNote: "अर्को चरणमा Google Maps इन्टिग्रेसन जोड्न सकिन्छ।",
   },
+  cvBuilderPage: {
+    heroTitle: "सीभी बिल्डर",
+    heroSubtitle: "सफा र व्यावसायिक डिजाइन सहित आफ्नो CV तयार गर्नुहोस्।",
+    saveDraft: "ड्राफ्ट सेभ गर्नुहोस्",
+    submitCv: "सीभी पेश गर्नुहोस्",
+    downloadPdf: "PDF डाउनलोड गर्नुहोस्",
+    livePreview: "लाइभ प्रिभ्यू",
+    sectionsTitle: "सेक्सनहरू",
+  },
   footer: {
     about: {
       license: "License: 1491/074/075",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import type { Locale } from "@/lib/i18n/config";
 import type { HomeDictionary } from "@/lib/i18n/dictionaries/types";
+import { TopBarAuthLinks } from "./TopBarAuthLinks";
 
 type TopBarProps = {
   dictionary: HomeDictionary["topBar"];
@@ -27,6 +28,7 @@ export function TopBar({ dictionary, locale, langLabel }: TopBarProps) {
         <div className="flex items-center gap-3 text-right">
           <span className="hidden sm:inline">{dictionary.phone}</span>
           <span>{dictionary.mobile}</span>
+          <TopBarAuthLinks locale={locale} />
         </div>
       </Container>
     </div>

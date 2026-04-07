@@ -13,8 +13,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Manpower Website",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: {
+    default: "HR International Nepal",
+    template: "%s | HR International Nepal",
+  },
   description: "Recruitment and manpower services platform",
+  applicationName: "HR International Nepal",
+  keywords: ["manpower", "recruitment", "jobs", "foreign employment", "Nepal"],
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

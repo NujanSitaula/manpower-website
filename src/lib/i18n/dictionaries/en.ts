@@ -276,6 +276,15 @@ export const enDictionary: HomeDictionary = {
     mapTitle: "Our Location",
     mapNote: "Map integration can be connected to Google Maps in the next step.",
   },
+  cvBuilderPage: {
+    heroTitle: "CV Builder",
+    heroSubtitle: "Create a professional CV with a clean and modern design.",
+    saveDraft: "Save Draft",
+    submitCv: "Submit CV",
+    downloadPdf: "Download PDF",
+    livePreview: "Live Preview",
+    sectionsTitle: "Sections",
+  },
   footer: {
     about: {
       license: "License: 1491/074/075",

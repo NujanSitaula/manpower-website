@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FooterSection } from "@/components/home/FooterSection";
 import { Header } from "@/components/home/Header";
@@ -6,10 +7,28 @@ import { TopBar } from "@/components/home/TopBar";
 import { Container } from "@/components/layout/Container";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { isLocale } from "@/lib/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) {
+    return {};
+  }
+
+  return buildPageMetadata({
+    locale,
+    title: locale === "ne" ? "हाम्रा सेवाहरू" : "Our Services",
+    description:
+      locale === "ne"
+        ? "रोजगारदाता र वैदेशिक रोजगार खोज्नेका लागि HR International को पूर्ण म्यानपावर सेवाहरू।"
+        : "End-to-end manpower and recruitment services for employers and overseas job seekers.",
+    pathname: `/${locale}/services`,
+  });
+}
 
 export default async function ServicesPage({ params }: PageProps) {
   const { locale } = await params;
@@ -106,8 +125,8 @@ export default async function ServicesPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <NewsletterSection dictionary={dictionary.newsletter} />
-      <FooterSection dictionary={dictionary.footer} />
+      <NewsletterSection dictionary={dictionary.newsletter} locale={locale} />
+      <FooterSection dictionary={dictionary.footer} locale={locale} />
     </main>
   );
 }

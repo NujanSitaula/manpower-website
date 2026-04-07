@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { FooterSection } from "@/components/home/FooterSection";
@@ -7,10 +8,28 @@ import { TopBar } from "@/components/home/TopBar";
 import { Container } from "@/components/layout/Container";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { isLocale } from "@/lib/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) {
+    return {};
+  }
+
+  return buildPageMetadata({
+    locale,
+    title: locale === "ne" ? "हाम्रो बारेमा" : "About Us",
+    description:
+      locale === "ne"
+        ? "HR International Nepal को परिचय, दृष्टिकोण, उद्देश्य र नेतृत्व सन्देश।"
+        : "Learn about HR International Nepal, our vision, mission, and leadership message.",
+    pathname: `/${locale}/about-us`,
+  });
+}
 
 export default async function AboutUsPage({ params }: PageProps) {
   const { locale } = await params;
@@ -105,8 +124,8 @@ export default async function AboutUsPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <NewsletterSection dictionary={dictionary.newsletter} />
-      <FooterSection dictionary={dictionary.footer} />
+      <NewsletterSection dictionary={dictionary.newsletter} locale={locale} />
+      <FooterSection dictionary={dictionary.footer} locale={locale} />
     </main>
   );
 }

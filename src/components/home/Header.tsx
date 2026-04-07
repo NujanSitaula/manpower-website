@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/Button";
 import type { Locale } from "@/lib/i18n/config";
 import type { HomeDictionary } from "@/lib/i18n/dictionaries/types";
 
@@ -14,6 +13,7 @@ const navHrefByIndex = (locale: Locale, index: number) => {
   if (index === 0) return `/${locale}`;
   if (index === 1) return `/${locale}/about-us`;
   if (index === 2) return `/${locale}/services`;
+  if (index === 3) return `/${locale}/jobs`;
   return "#";
 };
 
@@ -45,10 +45,18 @@ export function Header({ locale, dictionary }: HeaderProps) {
 
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-2 md:flex">
-            <Button variant="outline">{dictionary.cvBuilder}</Button>
-            <Button variant="primary" className="px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm">
+            <Link
+              href={`/${locale}/cv-builder`}
+              className="inline-flex items-center justify-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-white px-6 py-3 text-sm font-semibold uppercase tracking-wide text-[var(--foreground)] transition-colors hover:bg-slate-100"
+            >
+              {dictionary.cvBuilder}
+            </Link>
+            <Link
+              href={`/${locale}/jobs`}
+              className="btn-primary inline-flex items-center justify-center rounded-[var(--radius-pill)] px-4 py-2.5 text-xs font-semibold uppercase tracking-wide transition-colors sm:px-6 sm:py-3 sm:text-sm"
+            >
               {dictionary.jobs}
-            </Button>
+            </Link>
           </div>
 
           <details className="relative xl:hidden">
@@ -80,12 +88,18 @@ export function Header({ locale, dictionary }: HeaderProps) {
                 </li>
               </ul>
               <div className="mt-4 grid gap-2">
-                <Button variant="outline" className="w-full justify-center">
+                <Link
+                  href={`/${locale}/cv-builder`}
+                  className="inline-flex w-full items-center justify-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-white px-6 py-3 text-sm font-semibold uppercase tracking-wide text-[var(--foreground)] transition-colors hover:bg-slate-100"
+                >
                   {dictionary.cvBuilder}
-                </Button>
-                <Button variant="primary" className="w-full justify-center">
+                </Link>
+                <Link
+                  href={`/${locale}/jobs`}
+                  className="btn-primary inline-flex w-full items-center justify-center rounded-[var(--radius-pill)] px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-colors"
+                >
                   {dictionary.jobs}
-                </Button>
+                </Link>
               </div>
             </div>
           </details>

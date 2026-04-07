@@ -1,17 +1,35 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FooterSection } from "@/components/home/FooterSection";
 import { Header } from "@/components/home/Header";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { TopBar } from "@/components/home/TopBar";
+import { ContactForm } from "@/components/contact/ContactForm";
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { isLocale } from "@/lib/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) {
+    return {};
+  }
+
+  return buildPageMetadata({
+    locale,
+    title: locale === "ne" ? "सम्पर्क" : "Contact Us",
+    description:
+      locale === "ne"
+        ? "भर्ती सहयोग, डिमान्ड र रोजगारी मार्गदर्शनका लागि हाम्रो टोलीसँग सम्पर्क गर्नुहोस्।"
+        : "Get in touch with our team for recruitment support and manpower requests.",
+    pathname: `/${locale}/contact`,
+  });
+}
 
 export default async function ContactPage({ params }: PageProps) {
   const { locale } = await params;
@@ -70,50 +88,13 @@ export default async function ContactPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[var(--color-border)] bg-white p-8">
-              <h2 className="text-2xl font-semibold text-[var(--foreground)]">{contact.formTitle}</h2>
-              <p className="mt-2 text-slate-600">{contact.formSubtitle}</p>
-
-              <form className="mt-6 space-y-4">
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700">
-                    {contact.nameLabel}
-                  </label>
-                  <Input placeholder={contact.nameLabel} />
-                </div>
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700">
-                    {contact.emailInputLabel}
-                  </label>
-                  <Input type="email" placeholder={contact.emailInputLabel} />
-                </div>
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700">
-                    {contact.subjectLabel}
-                  </label>
-                  <Input placeholder={contact.subjectLabel} />
-                </div>
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700">
-                    {contact.messageLabel}
-                  </label>
-                  <textarea
-                    className="w-full rounded-2xl border border-[var(--color-border)] bg-white px-4 py-3 text-sm text-[var(--foreground)] outline-none placeholder:text-slate-400 focus:border-[var(--color-primary)]"
-                    rows={6}
-                    placeholder={contact.messageLabel}
-                  />
-                </div>
-                <Button type="submit" variant="primary">
-                  {contact.submitLabel}
-                </Button>
-              </form>
-            </div>
+            <ContactForm locale={locale} copy={contact} />
           </div>
         </Container>
       </section>
 
-      <NewsletterSection dictionary={dictionary.newsletter} />
-      <FooterSection dictionary={dictionary.footer} />
+      <NewsletterSection dictionary={dictionary.newsletter} locale={locale} />
+      <FooterSection dictionary={dictionary.footer} locale={locale} />
     </main>
   );
 }

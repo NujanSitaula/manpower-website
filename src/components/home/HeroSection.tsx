@@ -1,15 +1,18 @@
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import type { Locale } from "@/lib/i18n/config";
 import type { HomeDictionary } from "@/lib/i18n/dictionaries/types";
 import { CategoryChips } from "./CategoryChips";
 import { JobSearchBar } from "./JobSearchBar";
 
 type HeroSectionProps = {
+  locale: Locale;
   dictionary: Pick<HomeDictionary, "hero" | "search" | "chips">;
+  countries: Array<{ id: number; name: string }>;
 };
 
-export function HeroSection({ dictionary }: HeroSectionProps) {
+export function HeroSection({ locale, dictionary, countries }: HeroSectionProps) {
   const { hero, search, chips } = dictionary;
 
   return (
@@ -28,13 +31,13 @@ export function HeroSection({ dictionary }: HeroSectionProps) {
           <p className="mt-5 max-w-2xl text-white/85">{hero.description}</p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button variant="outline" className="border-white/25 bg-white/10 text-white">
+            <Button variant="outline" className="border-white/25 bg-white/10 text-white hover:bg-white/20">
               {hero.applyCta}
             </Button>
             <Button variant="accent">{hero.hireCta}</Button>
           </div>
 
-          <JobSearchBar dictionary={search} />
+          <JobSearchBar locale={locale} dictionary={search} countries={countries} />
           <CategoryChips chips={chips} />
         </div>
       </Container>

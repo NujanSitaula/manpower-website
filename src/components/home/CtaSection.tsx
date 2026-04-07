@@ -1,12 +1,15 @@
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import type { Locale } from "@/lib/i18n/config";
 import type { HomeDictionary } from "@/lib/i18n/dictionaries/types";
 
 type CtaSectionProps = {
+  locale: Locale;
   dictionary: HomeDictionary["cta"];
 };
 
-export function CtaSection({ dictionary }: CtaSectionProps) {
+export function CtaSection({ locale, dictionary }: CtaSectionProps) {
   return (
     <section className="w-full bg-[#eaf1ff] pb-24 pt-20">
       <Container>
@@ -30,7 +33,9 @@ export function CtaSection({ dictionary }: CtaSectionProps) {
               {dictionary.recruiter.description}
             </p>
             <div className="mt-6">
-              <Button variant="primary">{dictionary.recruiter.button}</Button>
+              <Link href={`/${locale}/info/submit-demand-form`}>
+                <Button variant="primary">{dictionary.recruiter.button}</Button>
+              </Link>
             </div>
           </article>
 
@@ -43,7 +48,9 @@ export function CtaSection({ dictionary }: CtaSectionProps) {
               {dictionary.jobSeeker.description}
             </p>
             <div className="mt-6">
-              <Button variant="accent">{dictionary.jobSeeker.button}</Button>
+              <Link href={`/${locale}/jobs`}>
+                <Button variant="accent">{dictionary.jobSeeker.button}</Button>
+              </Link>
             </div>
           </article>
         </div>

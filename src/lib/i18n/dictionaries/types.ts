@@ -133,6 +133,15 @@ export type HomeDictionary = {
     mapTitle: string;
     mapNote: string;
   };
+  cvBuilderPage: {
+    heroTitle: string;
+    heroSubtitle: string;
+    saveDraft: string;
+    submitCv: string;
+    downloadPdf: string;
+    livePreview: string;
+    sectionsTitle: string;
+  };
   footer: {
     about: {
       license: string;
