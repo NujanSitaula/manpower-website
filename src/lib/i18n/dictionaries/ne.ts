@@ -7,7 +7,7 @@ export const neDictionary: HomeDictionary = {
     mobile: "+977 014375807",
   },
   nav: {
-    brand: "सागर रिक्रुटमेन्ट",
+    brand: "HR International Nepal",
     links: ["होम", "हाम्रो बारेमा", "सेवाहरू"],
     contact: "सम्पर्क",
     cvBuilder: "सीभी बिल्डर",
@@ -20,7 +20,7 @@ export const neDictionary: HomeDictionary = {
     titleHighlight: "रिक्रुटमेन्ट एजेन्सी",
     titleEnd: "",
     description:
-      "सागर रिक्रुटमेन्ट नेपालको विश्वसनीय म्यानपावर एजेन्सी हो, जसले दक्ष जनशक्ति र अवसरलाई विश्वव्यापी साझेदारीसँग जोड्छ।",
+      "HR International Nepal विश्वसनीय म्यानपावर एजेन्सी हो, जसले दक्ष जनशक्ति र अवसरलाई विश्वव्यापी साझेदारीसँग जोड्छ।",
     applyCta: "म आवेदन दिन्छु",
     hireCta: "म भर्ती गर्छु",
   },
