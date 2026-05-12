@@ -1,8 +1,23 @@
 import type { Metadata } from "next";
 import { defaultLocale, locales, type Locale } from "@/lib/i18n/config";
 
+/** Env keys tried in order (first wins). All are server-readable; use NEXT_PUBLIC_* if the value must exist in the browser bundle. */
+const SITE_ORIGIN_ENV_KEYS = [
+  "NEXT_PUBLIC_SITE_URL",
+  "SITE_URL",
+  "APP_URL",
+] as const;
+
+/**
+ * Canonical site origin for sitemaps, robots.txt, metadata, and absolute URLs.
+ * Set in Coolify (or any host), for example `SITE_URL=https://yourdomain.com` or `NEXT_PUBLIC_SITE_URL=...`.
+ */
 export function getSiteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  for (const key of SITE_ORIGIN_ENV_KEYS) {
+    const raw = process.env[key]?.trim();
+    if (raw) return raw.replace(/\/$/, "");
+  }
+  return "http://localhost:3000".replace(/\/$/, "");
 }
 
 function getLanguageAlternates(pathname: string) {

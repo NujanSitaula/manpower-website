@@ -26,7 +26,7 @@ function buildPageHref(
   page: number,
 ) {
   const params = new URLSearchParams();
-  const keys = ["search", "country_id", "category_id", "type_id", "company_id"];
+  const keys = ["search", "country_id", "category_id", "type_id", "company_id", "show_expired"];
 
   keys.forEach((key) => {
     const value = getParam(currentParams[key]);
@@ -67,7 +67,7 @@ export default async function JobsPage({ params, searchParams }: PageProps) {
           title: "रोजगारी अवसरहरू",
           subtitle: "देश, श्रेणी, प्रकार र कम्पनी अनुसार फिल्टर गरेर उपयुक्त जागिर खोज्नुहोस्।",
           searchLabel: "खोज",
-          searchPlaceholder: "जागिर शीर्षक...",
+          searchPlaceholder: "जागिर शीर्षक वा lot number...",
           country: "देश",
           category: "श्रेणी",
           type: "प्रकार",
@@ -75,6 +75,8 @@ export default async function JobsPage({ params, searchParams }: PageProps) {
           all: "सबै",
           applyFilters: "फिल्टर लागू गर्नुहोस्",
           clearFilters: "फिल्टर हटाउनुहोस्",
+          showExpired: "म्याद सकिएको जागिर देखाउनुहोस्",
+          lotNumber: "Lot Number",
           vacancies: "कोटा",
           work: "कार्य समय",
           overtime: "ओभरटाइम",
@@ -90,7 +92,7 @@ export default async function JobsPage({ params, searchParams }: PageProps) {
           title: "Job Opportunities",
           subtitle: "Find manpower jobs using country, category, type, and company filters.",
           searchLabel: "Search",
-          searchPlaceholder: "Job title...",
+          searchPlaceholder: "Job title or lot number...",
           country: "Country",
           category: "Category",
           type: "Type",
@@ -98,6 +100,8 @@ export default async function JobsPage({ params, searchParams }: PageProps) {
           all: "All",
           applyFilters: "Apply Filters",
           clearFilters: "Clear Filters",
+          showExpired: "Show expired jobs",
+          lotNumber: "Lot Number",
           vacancies: "Vacancies",
           work: "Work",
           overtime: "Overtime",
@@ -115,6 +119,7 @@ export default async function JobsPage({ params, searchParams }: PageProps) {
   const selectedCategory = getParam(query.category_id);
   const selectedType = getParam(query.type_id);
   const selectedCompany = getParam(query.company_id);
+  const selectedShowExpired = getParam(query.show_expired);
   const selectedPage = getParam(query.page) || "1";
 
   const [jobsResponse, optionsResponse] = await Promise.all([
@@ -124,6 +129,7 @@ export default async function JobsPage({ params, searchParams }: PageProps) {
       category_id: selectedCategory,
       type_id: selectedType,
       company_id: selectedCompany,
+      show_expired: selectedShowExpired,
       page: selectedPage,
     }),
     listJobs({}),
@@ -177,6 +183,16 @@ export default async function JobsPage({ params, searchParams }: PageProps) {
             <FilterSelect name="category_id" label={text.category} value={selectedCategory} items={categories} allLabel={text.all} />
             <FilterSelect name="type_id" label={text.type} value={selectedType} items={types} allLabel={text.all} />
             <FilterSelect name="company_id" label={text.company} value={selectedCompany} items={companies} allLabel={text.all} />
+            <label className="md:col-span-6 inline-flex items-center gap-2 text-sm text-slate-600">
+              <input
+                type="checkbox"
+                name="show_expired"
+                value="1"
+                defaultChecked={selectedShowExpired === "1"}
+                className="size-4 rounded border-slate-300"
+              />
+              {text.showExpired}
+            </label>
 
             <div className="flex items-end gap-2 md:col-span-6">
               <button
@@ -217,6 +233,11 @@ export default async function JobsPage({ params, searchParams }: PageProps) {
                   <p className="mt-1 text-sm text-slate-600">
                     {job.company?.name ?? "-"} / {job.country?.name ?? "-"}
                   </p>
+                  {job.lot_number ? (
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-primary)]">
+                      {text.lotNumber}: {job.lot_number}
+                    </p>
+                  ) : null}
 
                   <div className="mt-5 grid grid-cols-2 gap-3 text-sm text-slate-700">
                     <p>

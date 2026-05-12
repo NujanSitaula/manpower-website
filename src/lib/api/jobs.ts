@@ -3,6 +3,7 @@ export type NamedOption = { id: number; name: string };
 export type JobListItem = {
   id: number;
   title: string;
+  lot_number: string | null;
   vacancy_count: number;
   basic_salary: string;
   estimated_gross_salary: string;
@@ -40,6 +41,7 @@ type LaravelResourceResponse<T> = {
 
 export type ListJobsInput = {
   search?: string;
+  show_expired?: string;
   country_id?: string;
   category_id?: string;
   type_id?: string;

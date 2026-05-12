@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -31,10 +32,14 @@ export function HeroSection({ locale, dictionary, countries }: HeroSectionProps)
           <p className="mt-5 max-w-2xl text-white/85">{hero.description}</p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button variant="outline" className="border-white/25 bg-white/10 text-white hover:bg-white/20">
-              {hero.applyCta}
-            </Button>
-            <Button variant="accent">{hero.hireCta}</Button>
+            <Link href={`/${locale}/jobs`}>
+              <Button variant="outline" className="border-white/25 bg-white/10 text-white hover:bg-white/20">
+                {hero.applyCta}
+              </Button>
+            </Link>
+            <Link href={`/${locale}/info/submit-demand-form`}>
+              <Button variant="accent">{hero.hireCta}</Button>
+            </Link>
           </div>
 
           <JobSearchBar locale={locale} dictionary={search} countries={countries} />

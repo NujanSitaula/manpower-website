@@ -114,23 +114,23 @@ export const enDictionary: HomeDictionary = {
     items: [
       {
         quote:
-          "Their professionalism and transparent communication helped us hire reliable workers on time.",
-        name: "Fathima Nusrath",
-        company: "Sunrise Hotels & Resorts",
-        role: "HR Manager",
+          "HR International provided a well-structured shortlist and supported us at every stage until deployment.",
+        name: "Aisha Rahman",
+        company: "Desert Star Hospitality Group",
+        role: "Talent Acquisition Lead",
       },
       {
         quote:
-          "The team understood our requirements quickly and shortlisted quality candidates with excellent support.",
-        name: "Tony Hawk",
-        company: "China State Construction Engineering",
-        role: "Project Coordinator",
+          "We appreciated their quick response time and strong candidate screening for our infrastructure project.",
+        name: "Daniel Carter",
+        company: "Gulf Crest Infrastructure",
+        role: "Project HR Coordinator",
       },
       {
         quote:
-          "From screening to deployment, the process was smooth and compliant. We highly recommend their service.",
-        name: "Imad Mahmoud Salloum",
-        company: "ULAN Middle East",
+          "From documentation to mobilization, the process remained transparent, compliant, and very reliable.",
+        name: "Khalid Al Mansoori",
+        company: "Al Noor Facilities Management",
         role: "Operations Director",
       },
     ],

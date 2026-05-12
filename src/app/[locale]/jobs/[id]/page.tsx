@@ -50,6 +50,7 @@ export default async function JobDetailPage({ params }: PageProps) {
           country: "देश",
           category: "श्रेणी",
           type: "प्रकार",
+          lotNumber: "लट नम्बर",
           vacancies: "कोटा",
           workHours: "कार्य घण्टा/दिन",
           workDays: "कार्य दिन/महिना",
@@ -74,6 +75,7 @@ export default async function JobDetailPage({ params }: PageProps) {
           country: "Country",
           category: "Category",
           type: "Type",
+          lotNumber: "Lot Number",
           vacancies: "Vacancies",
           workHours: "Work Hours/Day",
           workDays: "Work Days/Month",
@@ -115,11 +117,13 @@ export default async function JobDetailPage({ params }: PageProps) {
           <div className="grid gap-8 lg:grid-cols-[1.35fr_0.95fr]">
             <article className="rounded-3xl border border-[var(--color-border)] bg-white p-7">
               {job.demand_image_url ? (
-                <img
-                  src={job.demand_image_url}
-                  alt={job.title}
-                  className="mb-6 h-56 w-full rounded-2xl border border-[var(--color-border)] object-cover"
-                />
+                <div className="mb-6 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-slate-50">
+                  <img
+                    src={job.demand_image_url}
+                    alt={job.title}
+                    className="h-64 w-full object-cover md:h-72"
+                  />
+                </div>
               ) : null}
 
               <h2 className="text-2xl font-semibold text-[var(--foreground)]">{text.description}</h2>
@@ -140,6 +144,7 @@ export default async function JobDetailPage({ params }: PageProps) {
                 <Row label={text.country} value={job.country?.name} />
                 <Row label={text.category} value={job.category?.name} />
                 <Row label={text.type} value={job.type?.name} />
+                <Row label={text.lotNumber} value={job.lot_number || text.notAvailable} />
                 <Row label={text.vacancies} value={String(job.vacancy_count)} />
                 <Row label={text.workHours} value={String(job.work_hours_per_day)} />
                 <Row label={text.workDays} value={String(job.work_days_per_month)} />
